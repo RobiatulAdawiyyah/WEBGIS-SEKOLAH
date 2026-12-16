@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <title>SIG Persebaran Fasilitas Pendidikan Menengah Jawa Tengah</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="SIG, Sistem Informasi Geografis, Pendidikan Menengah, SMA, SMK, Kepadatan Penduduk, Jawa Tengah" name="keywords">
+    <meta content="Sistem Informasi Geografis Persebaran Fasilitas Pendidikan Menengah terhadap Kepadatan Penduduk di Provinsi Jawa Tengah" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Memuat...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <h2 class="m-0 text-primary"><i class="fa fa-map-marked-alt me-3"></i>SIG JATENG</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link active">Beranda</a>
+                <a href="#tentang" class="nav-item nav-link">Tentang</a>
+                <a href="#peta-sig" class="nav-item nav-link">Peta SIG</a>
+                <a href="#data-wilayah" class="nav-item nav-link">Data Wilayah</a>
+                <a href="#kontak" class="nav-item nav-link">Kontak</a>
+            </div>
+            <a href="#data-wilayah" class="btn btn-primary btn-nav-cta d-none d-lg-inline-flex align-items-center me-lg-4">Lihat Data<i class="fa fa-arrow-right ms-2"></i></a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 mb-5">
+        <div class="owl-carousel header-carousel position-relative">
+            <div class="owl-carousel-item position-relative">
+                <img class="img-fluid" src="img/sma.jpeg" alt="Fasilitas Pendidikan SMA Jawa Tengah">
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center hero-overlay">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-sm-11 col-lg-9">
+                                <h5 class="hero-eyebrow text-uppercase mb-3 animated slideInDown">Pemetaan Spasial &amp; Demografi</h5>
+                                <h1 class="display-5 text-white mb-3 animated slideInDown">Sistem Informasi Geografis Persebaran Fasilitas Pendidikan Menengah terhadap Kepadatan Penduduk di Provinsi Jawa Tengah</h1>
+                                <p class="fs-5 text-white mb-4 pb-2">Analisis spasial ketersediaan satuan pendidikan menengah (SMA sederajat dan SMK) dibandingkan dengan tingkat kepadatan penduduk di 35 Kabupaten/Kota se-Jawa Tengah.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="#peta-sig" class="btn btn-primary rounded-pill py-3 px-4 px-md-5 animated slideInLeft">Lihat Peta SIG</a>
+                                    <a href="#data-wilayah" class="btn btn-light rounded-pill py-3 px-4 px-md-5 animated slideInRight">Data Kabupaten/Kota</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="owl-carousel-item position-relative">
+                <img class="img-fluid" src="img/smk.jpeg" alt="Fasilitas Pendidikan SMK Jawa Tengah">
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center hero-overlay">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-sm-11 col-lg-9">
+                                <h5 class="hero-eyebrow text-uppercase mb-3 animated slideInDown">Evaluasi Pemerataan Pendidikan</h5>
+                                <h1 class="display-5 text-white mb-3 animated slideInDown">Pemetaan Jumlah SMA Sederajat dan SMK di 35 Kabupaten/Kota</h1>
+                                <p class="fs-5 text-white mb-4 pb-2">Menyajikan informasi atribut wilayah mengenai total fasilitas pendidikan menengah dan kepadatan penduduk guna mendukung perencanaan infrastruktur pendidikan.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="#peta-sig" class="btn btn-primary rounded-pill py-3 px-4 px-md-5 animated slideInLeft">Lihat Peta SIG</a>
+                                    <a href="#data-wilayah" class="btn btn-light rounded-pill py-3 px-4 px-md-5 animated slideInRight">Data Kabupaten/Kota</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item text-center p-4 h-100">
+                        <div class="p-2">
+                            <div class="service-icon">
+                                <i class="fa fa-2x fa-school text-primary"></i>
+                            </div>
+                            <h5 class="mb-3 fw-bold">3.129 Sekolah</h5>
+                            <p class="mb-0">Total akumulasi fasilitas pendidikan menengah (SMA sederajat dan SMK) di Jawa Tengah</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item text-center p-4 h-100">
+                        <div class="p-2">
+                            <div class="service-icon">
+                                <i class="fa fa-2x fa-map text-primary"></i>
+                            </div>
+                            <h5 class="mb-3 fw-bold">35 Wilayah</h5>
+                            <p class="mb-0">Cakupan data meliputi 29 Kabupaten dan 6 Kota di Provinsi Jawa Tengah</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item text-center p-4 h-100">
+                        <div class="p-2">
+                            <div class="service-icon">
+                                <i class="fa fa-2x fa-users text-primary"></i>
+                            </div>
+                            <h5 class="mb-3 fw-bold">Kepadatan Penduduk</h5>
+                            <p class="mb-0">Perbandingan rasio jumlah penduduk per km² terhadap ketersediaan sekolah</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+
+    <!-- About Start -->
+    <div id="tentang" class="container-fluid section-soft py-5 my-3">
+        <div class="container py-3">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 text-center wow fadeInUp" data-wow-delay="0.3s">
+                    <h6 class="section-title text-center text-primary">Tentang Sistem</h6>
+                    <h1 class="section-heading mb-4">Pemetaan Pendidikan Menengah Jawa Tengah</h1>
+                    <p class="mb-3">Sistem Informasi Geografis (SIG) ini dirancang untuk memetakan sebaran fasilitas pendidikan tingkat menengah yang mencakup Sekolah Menengah Atas (SMA) sederajat dan Sekolah Menengah Kejuruan (SMK) di seluruh Provinsi Jawa Tengah.</p>
+                    <p class="mb-4">Dengan mengintegrasikan data jumlah sekolah dan tingkat kepadatan penduduk di setiap kabupaten/kota, sistem ini membantu mengidentifikasi kesesuaian antara daya tampung fasilitas pendidikan dengan konsentrasi penduduk wilayah.</p>
+                    <div class="row g-3 mb-4 justify-content-center text-start">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="feature-chip h-100 d-flex align-items-center">
+                                <i class="fa fa-arrow-right text-primary me-2 flex-shrink-0"></i>
+                                <span>Data SMA Sederajat dan SMK</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="feature-chip h-100 d-flex align-items-center">
+                                <i class="fa fa-arrow-right text-primary me-2 flex-shrink-0"></i>
+                                <span>Data Kepadatan Penduduk</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="feature-chip h-100 d-flex align-items-center">
+                                <i class="fa fa-arrow-right text-primary me-2 flex-shrink-0"></i>
+                                <span>Cakupan 35 Kabupaten/Kota</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn btn-primary rounded-pill py-3 px-5 mt-2" href="#data-wilayah">Lihat Tabel Data</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+
+    <!-- Peta SIG Start -->
+    <div id="peta-sig" class="container-xxl py-5">
+        <div class="container py-2">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title text-center text-primary">Peta SIG</h6>
+                <h1 class="section-heading mb-5">Peta Persebaran Fasilitas Pendidikan Menengah &amp; Kepadatan Penduduk</h1>
+            </div>
+            <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.3s">
+                <div class="col-12">
+                    <div class="map-card">
+                        <div id="wadah-peta-sig">
+                            <iframe src="petaa/index.html" title="Peta SIG Provinsi Jawa Tengah" style="width: 100%; height: 100%; border: 0; display: block;" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Peta SIG End -->
+
+
+    <!-- Data Wilayah Start -->
+    <div id="data-wilayah" class="container-fluid section-soft py-5">
+        <div class="container py-3">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title text-center text-primary">Data Atribut Spasial</h6>
+                <h1 class="section-heading mb-5">Jumlah Sekolah (SMA Sederajat dan SMK) &amp; Kepadatan Penduduk</h1>
+            </div>
+            <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.3s">
+                <div class="col-lg-11">
+                    <div class="table-card">
+                        <div class="table-scroll-wrap table-responsive">
+                            <table class="table table-striped table-hover align-middle mb-0 bg-white data-table">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th style="width: 8%;">No</th>
+                                        <th style="width: 34%;">Kabupaten / Kota (WADMKK)</th>
+                                        <th style="width: 24%;">Provinsi (WADMPR)</th>
+                                        <th style="width: 17%;">Kepadatan Penduduk</th>
+                                        <th style="width: 17%;">Jumlah Sekolah (SMA Sederajat dan SMK)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="text-center">1</td><td>Banjarnegara</td><td class="text-center">Jawa Tengah</td><td class="text-end">941</td><td class="text-end">54</td></tr>
+                                    <tr><td class="text-center">2</td><td>Banyumas</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.354</td><td class="text-end">137</td></tr>
+                                    <tr><td class="text-center">3</td><td>Batang</td><td class="text-center">Jawa Tengah</td><td class="text-end">998</td><td class="text-end">56</td></tr>
+                                    <tr><td class="text-center">4</td><td>Blora</td><td class="text-center">Jawa Tengah</td><td class="text-end">470</td><td class="text-end">94</td></tr>
+                                    <tr><td class="text-center">5</td><td>Boyolali</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.020</td><td class="text-end">88</td></tr>
+                                    <tr><td class="text-center">6</td><td>Brebes</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.210</td><td class="text-end">154</td></tr>
+                                    <tr><td class="text-center">7</td><td>Cilacap</td><td class="text-center">Jawa Tengah</td><td class="text-end">889</td><td class="text-end">134</td></tr>
+                                    <tr><td class="text-center">8</td><td>Demak</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.306</td><td class="text-end">170</td></tr>
+                                    <tr><td class="text-center">9</td><td>Grobogan</td><td class="text-center">Jawa Tengah</td><td class="text-end">757</td><td class="text-end">132</td></tr>
+                                    <tr><td class="text-center">10</td><td>Jepara</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.230</td><td class="text-end">137</td></tr>
+                                    <tr><td class="text-center">11</td><td>Karanganyar</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.214</td><td class="text-end">55</td></tr>
+                                    <tr><td class="text-center">12</td><td>Kebumen</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.086</td><td class="text-end">119</td></tr>
+                                    <tr><td class="text-center">13</td><td>Kendal</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.079</td><td class="text-end">99</td></tr>
+                                    <tr><td class="text-center">14</td><td>Klaten</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.866</td><td class="text-end">89</td></tr>
+                                    <tr><td class="text-center">15</td><td>Kota Magelang</td><td class="text-center">Jawa Tengah</td><td class="text-end">6.622</td><td class="text-end">35</td></tr>
+                                    <tr><td class="text-center">16</td><td>Kota Pekalongan</td><td class="text-center">Jawa Tengah</td><td class="text-end">7.098</td><td class="text-end">30</td></tr>
+                                    <tr><td class="text-center">17</td><td>Kota Salatiga</td><td class="text-center">Jawa Tengah</td><td class="text-end">3.744</td><td class="text-end">30</td></tr>
+                                    <tr><td class="text-center">18</td><td>Kota Semarang</td><td class="text-center">Jawa Tengah</td><td class="text-end">4.691</td><td class="text-end">192</td></tr>
+                                    <tr><td class="text-center">19</td><td>Kota Surakarta</td><td class="text-center">Jawa Tengah</td><td class="text-end">11.343</td><td class="text-end">90</td></tr>
+                                    <tr><td class="text-center">20</td><td>Kota Tegal</td><td class="text-center">Jawa Tengah</td><td class="text-end">7.464</td><td class="text-end">33</td></tr>
+                                    <tr><td class="text-center">21</td><td>Kudus</td><td class="text-center">Jawa Tengah</td><td class="text-end">2.011</td><td class="text-end">82</td></tr>
+                                    <tr><td class="text-center">22</td><td>Magelang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.205</td><td class="text-end">101</td></tr>
+                                    <tr><td class="text-center">23</td><td>Pati</td><td class="text-center">Jawa Tengah</td><td class="text-end">885</td><td class="text-end">137</td></tr>
+                                    <tr><td class="text-center">24</td><td>Pekalongan</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.166</td><td class="text-end">66</td></tr>
+                                    <tr><td class="text-center">25</td><td>Pemalang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.386</td><td class="text-end">93</td></tr>
+                                    <tr><td class="text-center">26</td><td>Purbalingga</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.313</td><td class="text-end">60</td></tr>
+                                    <tr><td class="text-center">27</td><td>Purworejo</td><td class="text-center">Jawa Tengah</td><td class="text-end">747</td><td class="text-end">74</td></tr>
+                                    <tr><td class="text-center">28</td><td>Rembang</td><td class="text-center">Jawa Tengah</td><td class="text-end">650</td><td class="text-end">58</td></tr>
+                                    <tr><td class="text-center">29</td><td>Semarang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.086</td><td class="text-end">80</td></tr>
+                                    <tr><td class="text-center">30</td><td>Sragen</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.024</td><td class="text-end">90</td></tr>
+                                    <tr><td class="text-center">31</td><td>Sukoharjo</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.943</td><td class="text-end">65</td></tr>
+                                    <tr><td class="text-center">32</td><td>Tegal</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.741</td><td class="text-end">107</td></tr>
+                                    <tr><td class="text-center">33</td><td>Temanggung</td><td class="text-center">Jawa Tengah</td><td class="text-end">956</td><td class="text-end">57</td></tr>
+                                    <tr><td class="text-center">34</td><td>Wonogiri</td><td class="text-center">Jawa Tengah</td><td class="text-end">556</td><td class="text-end">73</td></tr>
+                                    <tr><td class="text-center">35</td><td>Wonosobo</td><td class="text-center">Jawa Tengah</td><td class="text-end">931</td><td class="text-end">58</td></tr>
+                                </tbody>
+                                <tfoot class="fw-bold">
+                                    <tr>
+                                        <td colspan="3" class="text-center">Total Keseluruhan Sekolah (35 Kabupaten/Kota)</td>
+                                        <td class="text-end">-</td>
+                                        <td class="text-end">3.129</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Data Wilayah End -->
+
+
+    <!-- Footer Start -->
+    <div id="kontak" class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5 justify-content-center text-center">
+                <div class="col-lg-5 col-md-6">
+                    <h4 class="text-white mb-3">Tautan Cepat</h4>
+                    <div class="d-flex flex-column align-items-center">
+                        <a class="btn btn-link" href="index.html">Beranda</a>
+                        <a class="btn btn-link" href="#tentang">Tentang Sistem</a>
+                        <a class="btn btn-link" href="#peta-sig">Peta SIG</a>
+                        <a class="btn btn-link" href="#data-wilayah">Data Wilayah</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-6">
+                    <h4 class="text-white mb-3">Wilayah Kajian</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-2"></i>Provinsi Jawa Tengah, Indonesia</p>
+                    <p class="mb-2"><i class="fa fa-school me-2"></i>Jenjang SMA Sederajat dan SMK</p>
+                    <p class="mb-2"><i class="fa fa-database me-2"></i>Data Spasial 35 Kabupaten/Kota</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="#">SIG Pendidikan Menengah Jawa Tengah</a>, Hak Cipta Dilindungi.
+                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <div class="footer-menu">
+                            <a href="index.html">Beranda</a>
+                            <a href="#tentang">Tentang</a>
+                            <a href="#peta-sig">Peta SIG</a>
+                            <a href="#data-wilayah">Data</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
