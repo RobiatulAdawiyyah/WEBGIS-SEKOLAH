@@ -30,7 +30,41 @@ var map = new ol.Map({
 });
 
 
-map.getView().fit([11962842.066241, -924277.678905, 12554966.233645, -631456.510843], map.getSize());
+var INITIAL_EXTENT = [12084381.81, -917285.63, 12433426.48, -638410.64];
+var PADDED_BASELINE_EXTENT = [11962842.066241, -924277.678905, 12554966.233645, -631456.510843];
+
+function fitInitialMapExtent() {
+    var view = map.getView();
+    var size = map.getSize();
+    if (!size || size[0] <= 0 || size[1] <= 0) {
+        return;
+    }
+    view.fit(PADDED_BASELINE_EXTENT, {
+        size: size,
+        constrainResolution: true
+    });
+    var baselineZoom = view.getZoom();
+
+    var rightPad = size[0] > 760 ? 260 : 18;
+    view.fit(INITIAL_EXTENT, {
+        size: size,
+        padding: [24, rightPad, 24, 18],
+        constrainResolution: false
+    });
+    var maxUncroppedZoom = view.getZoom();
+    var targetZoom = Math.min(maxUncroppedZoom, baselineZoom + 1);
+    view.setZoom(targetZoom);
+}
+
+fitInitialMapExtent();
+
+if (typeof ol.control.LayerSwitcher === 'function') {
+    var layerSwitcher = new ol.control.LayerSwitcher({
+        tipLabel: 'Pilih Layer Peta'
+    });
+    map.addControl(layerSwitcher);
+    window.sigLayerSwitcher = layerSwitcher;
+}
 
 var NO_POPUP = 0
 var ALL_FIELDS = 1
@@ -113,15 +147,15 @@ var onPointerMove = function(evt) {
                         currentFeatureKeys = clusterFeature.getKeys();
                         popupText = popupText + '<li><table>'
                         for (var i=0; i<currentFeatureKeys.length; i++) {
-                            if (currentFeatureKeys[i] != 'geometry') {
+                            if (currentFeatureKeys[i] != 'geometry' && layer.get('fieldImages')[currentFeatureKeys[i]] != "Hidden") {
                                 popupField = '';
                                 if (layer.get('fieldLabels')[currentFeatureKeys[i]] == "inline label") {
-                                popupField += '<th>' + layer.get('fieldAliases')[currentFeatureKeys[i]] + ':</th><td>';
+                                popupField += '<th>' + (layer.get('fieldAliases')[currentFeatureKeys[i]] || currentFeatureKeys[i]) + ':</th><td>';
                                 } else {
                                     popupField += '<td colspan="2">';
                                 }
                                 if (layer.get('fieldLabels')[currentFeatureKeys[i]] == "header label") {
-                                    popupField += '<strong>' + layer.get('fieldAliases')[currentFeatureKeys[i]] + ':</strong><br />';
+                                    popupField += '<strong>' + (layer.get('fieldAliases')[currentFeatureKeys[i]] || currentFeatureKeys[i]) + ':</strong><br />';
                                 }
                                 if (layer.get('fieldImages')[currentFeatureKeys[i]] != "Photo") {
                                     popupField += (clusterFeature.get(currentFeatureKeys[i]) != null ? Autolinker.link(String(clusterFeature.get(currentFeatureKeys[i]))) + '</td>' : '');
@@ -139,21 +173,36 @@ var onPointerMove = function(evt) {
                 currentFeatureKeys = currentFeature.getKeys();
                 if (doPopup) {
                     popupText = '<table>';
-                    for (var i=0; i<currentFeatureKeys.length; i++) {
-                        if (currentFeatureKeys[i] != 'geometry') {
+                    var fieldOrder = ['nama_resmi', 'jumlah_sek', 'pemadatan', 'rasio_text', 'peringkat_text'];
+                    var orderedKeys = fieldOrder.filter(function(k) { return currentFeatureKeys.indexOf(k) !== -1; });
+                    currentFeatureKeys.forEach(function(k) {
+                        if (orderedKeys.indexOf(k) === -1) {
+                            orderedKeys.push(k);
+                        }
+                    });
+                    for (var i=0; i<orderedKeys.length; i++) {
+                        var keyName = orderedKeys[i];
+                        if (keyName != 'geometry' && layer.get('fieldImages')[keyName] != "Hidden") {
                             popupField = '';
-                            if (layer.get('fieldLabels')[currentFeatureKeys[i]] == "inline label") {
-                                popupField += '<th>' + layer.get('fieldAliases')[currentFeatureKeys[i]] + ':</th><td>';
+                            if (layer.get('fieldLabels')[keyName] == "inline label") {
+                                popupField += '<th>' + (layer.get('fieldAliases')[keyName] || keyName) + ':</th><td>';
                             } else {
                                 popupField += '<td colspan="2">';
                             }
-                            if (layer.get('fieldLabels')[currentFeatureKeys[i]] == "header label") {
-                                popupField += '<strong>' + layer.get('fieldAliases')[currentFeatureKeys[i]] + ':</strong><br />';
+                            if (layer.get('fieldLabels')[keyName] == "header label") {
+                                popupField += '<strong>' + (layer.get('fieldAliases')[keyName] || keyName) + ':</strong><br />';
                             }
-                            if (layer.get('fieldImages')[currentFeatureKeys[i]] != "Photo") {
-                                popupField += (currentFeature.get(currentFeatureKeys[i]) != null ? Autolinker.link(String(currentFeature.get(currentFeatureKeys[i]))) + '</td>' : '');
+                            if (layer.get('fieldImages')[keyName] != "Photo") {
+                                var rawVal = currentFeature.get(keyName);
+                                var displayVal = rawVal != null ? String(rawVal) : '';
+                                if (keyName === 'pemadatan' && rawVal != null && !isNaN(Number(rawVal))) {
+                                    displayVal = Number(rawVal).toLocaleString('id-ID') + ' jiwa/km²';
+                                } else if (keyName === 'jumlah_sek' && rawVal != null && !isNaN(Number(rawVal))) {
+                                    displayVal = Number(rawVal).toLocaleString('id-ID') + ' sekolah';
+                                }
+                                popupField += (rawVal != null ? Autolinker.link(displayVal) + '</td>' : '');
                             } else {
-                                popupField += (currentFeature.get(currentFeatureKeys[i]) != null ? '<img src="images/' + currentFeature.get(currentFeatureKeys[i]).replace(/[\\\/:]/g, '_').trim()  + '" /></td>' : '');
+                                popupField += (currentFeature.get(keyName) != null ? '<img src="images/' + currentFeature.get(keyName).replace(/[\\\/:]/g, '_').trim()  + '" /></td>' : '');
                             }
                             popupText = popupText + '<tr>' + popupField + '</tr>';
                         }
@@ -198,10 +247,14 @@ var onPointerMove = function(evt) {
 
                 } else {
                     highlightStyle = new ol.style.Style({
+                        stroke: new ol.style.Stroke({
+                            color: '#f59e0b',
+                            width: 2.5
+                        }),
                         fill: new ol.style.Fill({
-                            color: '#ffff00'
+                            color: 'rgba(255, 235, 59, 0.25)'
                         })
-                    })
+                    });
                 }
                 featureOverlay.getSource().addFeature(currentFeature);
                 featureOverlay.setStyle(highlightStyle);

@@ -138,6 +138,117 @@
             }
         }
     });
+
+    // Map Slide Switcher (Peta SIG <-> Peta Rasio without reload)
+    var $slideBtns = $('.map-slide-btn');
+    var $slideArrows = $('.map-slide-arrow');
+    var $slideCaption = $('#map-slide-caption');
+    var $slideIndicator = $('#map-slide-indicator');
+    var $mapIframe = $('#iframe-peta-sig');
+    var activeMapSlide = 'sig';
+
+    var slideMeta = {
+        sig: {
+            indicator: 'Slide 1 / 2',
+            caption: 'Slide 1 (Peta SIG): Gunakan pemilih layer di pojok kanan atas peta untuk melihat Peta Wilayah, Peta Kepadatan Penduduk, dan Peta Jumlah Fasilitas Pendidikan.'
+        },
+        rasio: {
+            indicator: 'Slide 2 / 2',
+            caption: 'Slide 2 (Peta Rasio): Visualisasi rasio (Jumlah Sekolah ÷ Kepadatan Penduduk) × 1.000 beserta peringkat #1–#35 dan gradasi warna tingkatan rasio.'
+        }
+    };
+
+    function syncSlideToIframe(slide) {
+        if (!$mapIframe.length || !$mapIframe[0].contentWindow) {
+            return;
+        }
+        var win = $mapIframe[0].contentWindow;
+        try {
+            if (typeof win.setMapSlide === 'function') {
+                win.setMapSlide(slide);
+                return;
+            }
+        } catch (e) {
+            // Fallback to postMessage on file:// origins
+        }
+        win.postMessage({ type: 'setMapSlide', slide: slide }, '*');
+    }
+
+    function setActiveMapSlide(slide) {
+        activeMapSlide = slide === 'rasio' ? 'rasio' : 'sig';
+        $slideBtns.each(function () {
+            var isMatch = $(this).data('map-slide') === activeMapSlide;
+            $(this).toggleClass('active', isMatch).attr('aria-selected', isMatch ? 'true' : 'false');
+        });
+        if ($slideIndicator.length) {
+            $slideIndicator.text(slideMeta[activeMapSlide].indicator);
+        }
+        if ($slideCaption.length) {
+            $slideCaption.text(slideMeta[activeMapSlide].caption);
+        }
+        syncSlideToIframe(activeMapSlide);
+    }
+
+    $slideBtns.on('click', function () {
+        setActiveMapSlide($(this).data('map-slide'));
+    });
+
+    $slideArrows.on('click', function () {
+        var nextSlide = activeMapSlide === 'sig' ? 'rasio' : 'sig';
+        setActiveMapSlide(nextSlide);
+    });
+
+    $mapIframe.on('load', function () {
+        syncSlideToIframe(activeMapSlide);
+    });
+
+    // Data Wilayah filter & ranking sort
+    var $tableFilter = $('#table-filter-wilayah');
+    var $tableBody = $('#tabel-data-wilayah tbody');
+    var $sortButtons = $('.btn-sort-wilayah');
+
+    if ($tableFilter.length && $tableBody.length) {
+        var allRows = $tableBody.find('tr').get();
+
+        function applyTableFilterAndSort(sortMode) {
+            var selected = $tableFilter.val();
+            var rows = allRows.slice();
+
+            if (sortMode === 'rank') {
+                rows.sort(function (a, b) {
+                    return Number($(a).data('rank')) - Number($(b).data('rank'));
+                });
+            } else {
+                rows.sort(function (a, b) {
+                    return String($(a).data('wilayah')).localeCompare(String($(b).data('wilayah')));
+                });
+            }
+
+            var visibleNo = 1;
+            $.each(rows, function (_, row) {
+                var $row = $(row);
+                var matches = !selected || $row.data('wilayah') === selected;
+                if (matches) {
+                    $row.show();
+                    $row.find('td:first').text(visibleNo++);
+                } else {
+                    $row.hide();
+                }
+                $tableBody.append($row);
+            });
+        }
+
+        $tableFilter.on('change', function () {
+            var activeMode = $sortButtons.filter('.active').data('sort') || 'alpha';
+            applyTableFilterAndSort(activeMode);
+        });
+
+        $sortButtons.on('click', function () {
+            $sortButtons.removeClass('active btn-primary').addClass('btn-outline-primary');
+            $(this).removeClass('btn-outline-primary').addClass('active btn-primary');
+            applyTableFilterAndSort($(this).data('sort'));
+        });
+    }
     
 })(jQuery);
 

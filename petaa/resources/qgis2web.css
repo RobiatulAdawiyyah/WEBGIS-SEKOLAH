@@ -2,8 +2,9 @@ html, body {
     height: 100%;
     padding: 0;
     margin: 0;
-    font-family: sans-serif;
-    font-size: small;
+    font-family: 'Heebo', 'Segoe UI', sans-serif;
+    font-size: 13px;
+    color: #181d38;
 }
 
 th, td {
@@ -14,36 +15,60 @@ th, td {
 #map {
     width: 100%;
     height: 100%;
+    position: relative;
+    background-color: #eef4f7;
 }
 
 .ol-popup {
     display: none;
     position: absolute;
-    background-color: white;
-    -moz-box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    -webkit-filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
-    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #cccccc;
+    background-color: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 10px 28px rgba(24, 29, 56, 0.18);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(6, 187, 204, 0.35);
     bottom: 12px;
-    left: -50px;   
+    left: -50px;
     height: auto;
     width: auto;
-    min-width: 100px;
-    max-height:400px;  
-    overflow: auto;      
+    min-width: 220px;
+    max-width: 310px;
+    max-height: 360px;
+    overflow: auto;
+    font-size: 12.5px;
+    z-index: 40;
+}
+
+.ol-popup table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ol-popup th {
+    color: #4b5563;
+    font-weight: 600;
+    padding: 3px 8px 3px 0;
+    white-space: nowrap;
+}
+
+.ol-popup td {
+    color: #181d38;
+    font-weight: 600;
+    padding: 3px 0;
 }
 
 .ol-popup-closer {
     text-decoration: none;
     position: absolute;
-    top: 2px;
-    right: 8px;
+    top: 6px;
+    right: 10px;
+    color: #6b7280;
+    font-weight: 700;
 }
 
 .ol-popup-closer:after {
-    content: "X";
+    content: "×";
+    font-size: 16px;
 }
 
 .ol-attribution a {
@@ -53,15 +78,338 @@ th, td {
     font-size: 100%;
 }
 
-#popup-content>ul>li:nth-child(even) {
-    background-color: #eee;
+.ol-zoom {
+    top: 12px;
+    left: 12px;
 }
 
-#popup-content ul {
-    list-style-type: none;
-    padding-left: 0;
+.ol-control button {
+    background-color: rgba(24, 29, 56, 0.85) !important;
+    transition: background-color 0.2s ease;
 }
 
-#popup-content li {
-    margin-bottom:0.25em;
+.ol-control button:hover,
+.ol-control button:focus {
+    background-color: #06BBCC !important;
+}
+
+.layer-switcher {
+    top: 12px;
+    right: 12px;
+    z-index: 30;
+}
+
+.layer-switcher button {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(24, 29, 56, 0.14) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 14px rgba(24, 29, 56, 0.12);
+}
+
+.layer-switcher .panel {
+    border: 1px solid rgba(6, 187, 204, 0.28);
+    border-radius: 12px;
+    padding: 10px 14px 10px 6px;
+    box-shadow: 0 10px 28px rgba(24, 29, 56, 0.15);
+    font-size: 12.5px;
+}
+
+/* Custom SIG Filter & Legend Controls */
+.sig-map-control {
+    position: absolute;
+    z-index: 25;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(6, 187, 204, 0.28);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(24, 29, 56, 0.14);
+    padding: 10px 12px;
+    box-sizing: border-box;
+}
+
+.sig-filter-box {
+    top: 12px;
+    left: 54px;
+    width: 315px;
+    max-width: calc(100% - 115px);
+}
+
+.sig-control-title {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0598a6;
+    margin-bottom: 6px;
+}
+
+.sig-filter-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.sig-filter-select {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 12.5px;
+    color: #181d38;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+}
+
+.sig-filter-select:focus {
+    border-color: #06BBCC;
+    box-shadow: 0 0 0 2px rgba(6, 187, 204, 0.2);
+}
+
+.sig-reset-btn {
+    height: 32px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    background: #181d38;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sig-reset-btn:hover {
+    background: #06BBCC;
+}
+
+.sig-filter-info {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 12px;
+}
+
+.sig-info-name {
+    font-weight: 700;
+    color: #181d38;
+    margin-bottom: 4px;
+}
+
+.sig-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 8px;
+    color: #4b5563;
+}
+
+.sig-info-grid strong {
+    color: #181d38;
+}
+
+.sig-legend-box {
+    top: 56px;
+    right: 12px;
+    width: 242px;
+    max-width: calc(100% - 24px);
+    padding: 9px 11px;
+}
+
+.sig-legend-box.sig-legend-rasio {
+    top: 12px;
+    right: 12px;
+}
+
+.sig-legend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sig-legend-header .sig-control-title {
+    margin-bottom: 2px;
+}
+
+.sig-legend-sub {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.sig-legend-toggle {
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #374151;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sig-legend-toggle:hover {
+    border-color: #06BBCC;
+    color: #0598a6;
+}
+
+.sig-legend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sig-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sig-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(15, 23, 42, 0.35);
+    flex-shrink: 0;
+}
+
+.sig-swatch-sm {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.25);
+    flex-shrink: 0;
+}
+
+.sig-legend-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.sig-legend-text strong {
+    font-size: 11.5px;
+    color: #181d38;
+}
+
+.sig-legend-text span {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+.sig-rank-list-btn {
+    margin-top: 8px;
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid rgba(6, 187, 204, 0.4);
+    background: rgba(6, 187, 204, 0.09);
+    color: #0598a6;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sig-rank-list-btn:hover {
+    background: rgba(6, 187, 204, 0.18);
+}
+
+.sig-rank-list {
+    margin-top: 6px;
+    max-height: 165px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.sig-rank-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: none;
+    border-bottom: 1px solid #f3f4f6;
+    background: transparent;
+    text-align: left;
+    font-size: 11.5px;
+    color: #181d38;
+    cursor: pointer;
+}
+
+.sig-rank-row:hover {
+    background: rgba(6, 187, 204, 0.1);
+}
+
+.sig-rank-num {
+    width: 24px;
+    font-weight: 700;
+    color: #0598a6;
+    flex-shrink: 0;
+}
+
+.sig-rank-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sig-rank-val {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #181d38;
+}
+
+.sig-standalone-slides {
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+}
+
+.sig-slide-pill {
+    border: 1px solid rgba(6, 187, 204, 0.35);
+    background: #ffffff;
+    color: #181d38;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sig-slide-pill:hover {
+    border-color: #06BBCC;
+    color: #0598a6;
+}
+
+.sig-slide-pill.active {
+    background: #06BBCC;
+    border-color: #06BBCC;
+    color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .sig-filter-box {
+        width: calc(100% - 108px);
+        padding: 8px 10px;
+    }
+
+    .sig-legend-box,
+    .sig-legend-box.sig-legend-rasio {
+        top: auto;
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+    }
 }

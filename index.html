@@ -55,6 +55,7 @@
                 <a href="#tentang" class="nav-item nav-link">Tentang</a>
                 <a href="#peta-sig" class="nav-item nav-link">Peta SIG</a>
                 <a href="#data-wilayah" class="nav-item nav-link">Data Wilayah</a>
+                <a href="#temuan" class="nav-item nav-link">Temuan</a>
                 <a href="#kontak" class="nav-item nav-link">Kontak</a>
             </div>
             <a href="#data-wilayah" class="btn btn-primary btn-nav-cta d-none d-lg-inline-flex align-items-center me-lg-4">Lihat Data<i class="fa fa-arrow-right ms-2"></i></a>
@@ -187,25 +188,45 @@
     <!-- About End -->
 
 
-    <!-- Peta SIG Start -->
+    <!-- Peta SIG & Peta Rasio (2 Slide dalam 1 Peta) Start -->
     <div id="peta-sig" class="container-xxl py-5">
         <div class="container py-2">
             <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
-                <h6 class="section-title text-center text-primary">Peta SIG</h6>
-                <h1 class="section-heading mb-5">Peta Persebaran Fasilitas Pendidikan Menengah &amp; Kepadatan Penduduk</h1>
+                <h6 class="section-title text-center text-primary">Peta SIG Interaktif</h6>
+                <h1 class="section-heading mb-3">Peta Persebaran Fasilitas Pendidikan Menengah, Kepadatan Penduduk &amp; Rasio</h1>
+                <p id="map-slide-caption" class="text-muted mb-4">Slide 1 (Peta SIG): Gunakan pemilih layer di pojok kanan atas peta untuk melihat Peta Wilayah, Peta Kepadatan Penduduk, dan Peta Jumlah Fasilitas Pendidikan.</p>
             </div>
             <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.3s">
                 <div class="col-12">
                     <div class="map-card">
+                        <div class="map-slide-header">
+                            <div class="map-slide-tabs" role="tablist" aria-label="Pilihan Slide Peta">
+                                <button type="button" class="map-slide-btn active" data-map-slide="sig" role="tab" aria-selected="true">
+                                    <i class="fa fa-layer-group me-2"></i>Slide 1: Peta SIG
+                                </button>
+                                <button type="button" class="map-slide-btn" data-map-slide="rasio" role="tab" aria-selected="false">
+                                    <i class="fa fa-chart-bar me-2"></i>Slide 2: Peta Rasio
+                                </button>
+                            </div>
+                            <div class="map-slide-pager">
+                                <button type="button" class="map-slide-arrow" data-slide-step="-1" title="Slide Sebelumnya" aria-label="Slide Sebelumnya">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <span id="map-slide-indicator" class="map-slide-badge">Slide 1 / 2</span>
+                                <button type="button" class="map-slide-arrow" data-slide-step="1" title="Slide Berikutnya" aria-label="Slide Berikutnya">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
                         <div id="wadah-peta-sig">
-                            <iframe src="petaa/index.html" title="Peta SIG Provinsi Jawa Tengah" style="width: 100%; height: 100%; border: 0; display: block;" allowfullscreen loading="lazy"></iframe>
+                            <iframe id="iframe-peta-sig" src="petaa/index.html" title="Peta SIG dan Peta Rasio Provinsi Jawa Tengah" style="width: 100%; height: 100%; border: 0; display: block;" allowfullscreen></iframe>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Peta SIG End -->
+    <!-- Peta SIG & Peta Rasio End -->
 
 
     <!-- Data Wilayah Start -->
@@ -213,64 +234,113 @@
         <div class="container py-3">
             <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
                 <h6 class="section-title text-center text-primary">Data Atribut Spasial</h6>
-                <h1 class="section-heading mb-5">Jumlah Sekolah (SMA Sederajat dan SMK) &amp; Kepadatan Penduduk</h1>
+                <h1 class="section-heading mb-3">Jumlah Sekolah (SMA Sederajat dan SMK), Kepadatan Penduduk &amp; Rasio</h1>
+                <p class="text-muted mb-5">Rasio dihitung menggunakan rumus <strong>(Jumlah Sekolah ÷ Kepadatan Penduduk) × 1.000</strong> dan diklasifikasikan ke dalam peringkat #1 (tertinggi) hingga #35 (terendah).</p>
             </div>
             <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.3s">
-                <div class="col-lg-11">
+                <div class="col-lg-12">
                     <div class="table-card">
+                        <div class="table-toolbar">
+                            <select id="table-filter-wilayah" class="form-select table-filter-select" aria-label="Filter Nama Wilayah">
+                                <option value="">Semua Kabupaten / Kota (35 Wilayah)</option>
+                                <option value="Banjarnegara">Kabupaten Banjarnegara</option>
+                                <option value="Banyumas">Kabupaten Banyumas</option>
+                                <option value="Batang">Kabupaten Batang</option>
+                                <option value="Blora">Kabupaten Blora</option>
+                                <option value="Boyolali">Kabupaten Boyolali</option>
+                                <option value="Brebes">Kabupaten Brebes</option>
+                                <option value="Cilacap">Kabupaten Cilacap</option>
+                                <option value="Demak">Kabupaten Demak</option>
+                                <option value="Grobogan">Kabupaten Grobogan</option>
+                                <option value="Jepara">Kabupaten Jepara</option>
+                                <option value="Karanganyar">Kabupaten Karanganyar</option>
+                                <option value="Kebumen">Kabupaten Kebumen</option>
+                                <option value="Kendal">Kabupaten Kendal</option>
+                                <option value="Klaten">Kabupaten Klaten</option>
+                                <option value="Kota Magelang">Kota Magelang</option>
+                                <option value="Kota Pekalongan">Kota Pekalongan</option>
+                                <option value="Kota Salatiga">Kota Salatiga</option>
+                                <option value="Kota Semarang">Kota Semarang</option>
+                                <option value="Kota Surakarta">Kota Surakarta</option>
+                                <option value="Kota Tegal">Kota Tegal</option>
+                                <option value="Kudus">Kabupaten Kudus</option>
+                                <option value="Magelang">Kabupaten Magelang</option>
+                                <option value="Pati">Kabupaten Pati</option>
+                                <option value="Pekalongan">Kabupaten Pekalongan</option>
+                                <option value="Pemalang">Kabupaten Pemalang</option>
+                                <option value="Purbalingga">Kabupaten Purbalingga</option>
+                                <option value="Purworejo">Kabupaten Purworejo</option>
+                                <option value="Rembang">Kabupaten Rembang</option>
+                                <option value="Semarang">Kabupaten Semarang</option>
+                                <option value="Sragen">Kabupaten Sragen</option>
+                                <option value="Sukoharjo">Kabupaten Sukoharjo</option>
+                                <option value="Tegal">Kabupaten Tegal</option>
+                                <option value="Temanggung">Kabupaten Temanggung</option>
+                                <option value="Wonogiri">Kabupaten Wonogiri</option>
+                                <option value="Wonosobo">Kabupaten Wonosobo</option>
+                            </select>
+                            <div class="table-sort-group d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary active btn-sort-wilayah" data-sort="alpha">Urut Nama Wilayah</button>
+                                <button type="button" class="btn btn-outline-primary btn-sort-wilayah" data-sort="rank">Urut Peringkat Rasio (Tertinggi–Terendah)</button>
+                            </div>
+                        </div>
                         <div class="table-scroll-wrap table-responsive">
-                            <table class="table table-striped table-hover align-middle mb-0 bg-white data-table">
+                            <table id="tabel-data-wilayah" class="table table-striped table-hover align-middle mb-0 bg-white data-table">
                                 <thead class="text-center">
                                     <tr>
-                                        <th style="width: 8%;">No</th>
-                                        <th style="width: 34%;">Kabupaten / Kota (WADMKK)</th>
-                                        <th style="width: 24%;">Provinsi (WADMPR)</th>
-                                        <th style="width: 17%;">Kepadatan Penduduk</th>
-                                        <th style="width: 17%;">Jumlah Sekolah (SMA Sederajat dan SMK)</th>
+                                        <th style="width: 6%;">No</th>
+                                        <th style="width: 26%;">Kabupaten / Kota</th>
+                                        <th style="width: 16%;">Provinsi</th>
+                                        <th style="width: 15%;">Kepadatan Penduduk</th>
+                                        <th style="width: 15%;">Jumlah Sekolah</th>
+                                        <th style="width: 12%;">Rasio (×1.000)</th>
+                                        <th style="width: 10%;">Peringkat</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr><td class="text-center">1</td><td>Banjarnegara</td><td class="text-center">Jawa Tengah</td><td class="text-end">941</td><td class="text-end">54</td></tr>
-                                    <tr><td class="text-center">2</td><td>Banyumas</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.354</td><td class="text-end">137</td></tr>
-                                    <tr><td class="text-center">3</td><td>Batang</td><td class="text-center">Jawa Tengah</td><td class="text-end">998</td><td class="text-end">56</td></tr>
-                                    <tr><td class="text-center">4</td><td>Blora</td><td class="text-center">Jawa Tengah</td><td class="text-end">470</td><td class="text-end">94</td></tr>
-                                    <tr><td class="text-center">5</td><td>Boyolali</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.020</td><td class="text-end">88</td></tr>
-                                    <tr><td class="text-center">6</td><td>Brebes</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.210</td><td class="text-end">154</td></tr>
-                                    <tr><td class="text-center">7</td><td>Cilacap</td><td class="text-center">Jawa Tengah</td><td class="text-end">889</td><td class="text-end">134</td></tr>
-                                    <tr><td class="text-center">8</td><td>Demak</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.306</td><td class="text-end">170</td></tr>
-                                    <tr><td class="text-center">9</td><td>Grobogan</td><td class="text-center">Jawa Tengah</td><td class="text-end">757</td><td class="text-end">132</td></tr>
-                                    <tr><td class="text-center">10</td><td>Jepara</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.230</td><td class="text-end">137</td></tr>
-                                    <tr><td class="text-center">11</td><td>Karanganyar</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.214</td><td class="text-end">55</td></tr>
-                                    <tr><td class="text-center">12</td><td>Kebumen</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.086</td><td class="text-end">119</td></tr>
-                                    <tr><td class="text-center">13</td><td>Kendal</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.079</td><td class="text-end">99</td></tr>
-                                    <tr><td class="text-center">14</td><td>Klaten</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.866</td><td class="text-end">89</td></tr>
-                                    <tr><td class="text-center">15</td><td>Kota Magelang</td><td class="text-center">Jawa Tengah</td><td class="text-end">6.622</td><td class="text-end">35</td></tr>
-                                    <tr><td class="text-center">16</td><td>Kota Pekalongan</td><td class="text-center">Jawa Tengah</td><td class="text-end">7.098</td><td class="text-end">30</td></tr>
-                                    <tr><td class="text-center">17</td><td>Kota Salatiga</td><td class="text-center">Jawa Tengah</td><td class="text-end">3.744</td><td class="text-end">30</td></tr>
-                                    <tr><td class="text-center">18</td><td>Kota Semarang</td><td class="text-center">Jawa Tengah</td><td class="text-end">4.691</td><td class="text-end">192</td></tr>
-                                    <tr><td class="text-center">19</td><td>Kota Surakarta</td><td class="text-center">Jawa Tengah</td><td class="text-end">11.343</td><td class="text-end">90</td></tr>
-                                    <tr><td class="text-center">20</td><td>Kota Tegal</td><td class="text-center">Jawa Tengah</td><td class="text-end">7.464</td><td class="text-end">33</td></tr>
-                                    <tr><td class="text-center">21</td><td>Kudus</td><td class="text-center">Jawa Tengah</td><td class="text-end">2.011</td><td class="text-end">82</td></tr>
-                                    <tr><td class="text-center">22</td><td>Magelang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.205</td><td class="text-end">101</td></tr>
-                                    <tr><td class="text-center">23</td><td>Pati</td><td class="text-center">Jawa Tengah</td><td class="text-end">885</td><td class="text-end">137</td></tr>
-                                    <tr><td class="text-center">24</td><td>Pekalongan</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.166</td><td class="text-end">66</td></tr>
-                                    <tr><td class="text-center">25</td><td>Pemalang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.386</td><td class="text-end">93</td></tr>
-                                    <tr><td class="text-center">26</td><td>Purbalingga</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.313</td><td class="text-end">60</td></tr>
-                                    <tr><td class="text-center">27</td><td>Purworejo</td><td class="text-center">Jawa Tengah</td><td class="text-end">747</td><td class="text-end">74</td></tr>
-                                    <tr><td class="text-center">28</td><td>Rembang</td><td class="text-center">Jawa Tengah</td><td class="text-end">650</td><td class="text-end">58</td></tr>
-                                    <tr><td class="text-center">29</td><td>Semarang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.086</td><td class="text-end">80</td></tr>
-                                    <tr><td class="text-center">30</td><td>Sragen</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.024</td><td class="text-end">90</td></tr>
-                                    <tr><td class="text-center">31</td><td>Sukoharjo</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.943</td><td class="text-end">65</td></tr>
-                                    <tr><td class="text-center">32</td><td>Tegal</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.741</td><td class="text-end">107</td></tr>
-                                    <tr><td class="text-center">33</td><td>Temanggung</td><td class="text-center">Jawa Tengah</td><td class="text-end">956</td><td class="text-end">57</td></tr>
-                                    <tr><td class="text-center">34</td><td>Wonogiri</td><td class="text-center">Jawa Tengah</td><td class="text-end">556</td><td class="text-end">73</td></tr>
-                                    <tr><td class="text-center">35</td><td>Wonosobo</td><td class="text-center">Jawa Tengah</td><td class="text-end">931</td><td class="text-end">58</td></tr>
+                                    <tr data-wilayah="Banjarnegara" data-rank="22" data-name="Kabupaten Banjarnegara"><td class="text-center">1</td><td>Kabupaten Banjarnegara</td><td class="text-center">Jawa Tengah</td><td class="text-end">941</td><td class="text-end">54</td><td class="text-end fw-semibold">57,39</td><td class="text-center"><span class="rank-badge rank-tier-4">#22</span></td></tr>
+                                    <tr data-wilayah="Banyumas" data-rank="10" data-name="Kabupaten Banyumas"><td class="text-center">2</td><td>Kabupaten Banyumas</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.354</td><td class="text-end">137</td><td class="text-end fw-semibold">101,18</td><td class="text-center"><span class="rank-badge rank-tier-2">#10</span></td></tr>
+                                    <tr data-wilayah="Batang" data-rank="24" data-name="Kabupaten Batang"><td class="text-center">3</td><td>Kabupaten Batang</td><td class="text-center">Jawa Tengah</td><td class="text-end">998</td><td class="text-end">56</td><td class="text-end fw-semibold">56,11</td><td class="text-center"><span class="rank-badge rank-tier-4">#24</span></td></tr>
+                                    <tr data-wilayah="Blora" data-rank="1" data-name="Kabupaten Blora"><td class="text-center">4</td><td>Kabupaten Blora</td><td class="text-center">Jawa Tengah</td><td class="text-end">470</td><td class="text-end">94</td><td class="text-end fw-semibold">200,00</td><td class="text-center"><span class="rank-badge rank-tier-1">#1</span></td></tr>
+                                    <tr data-wilayah="Boyolali" data-rank="15" data-name="Kabupaten Boyolali"><td class="text-center">5</td><td>Kabupaten Boyolali</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.020</td><td class="text-end">88</td><td class="text-end fw-semibold">86,27</td><td class="text-center"><span class="rank-badge rank-tier-3">#15</span></td></tr>
+                                    <tr data-wilayah="Brebes" data-rank="7" data-name="Kabupaten Brebes"><td class="text-center">6</td><td>Kabupaten Brebes</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.210</td><td class="text-end">154</td><td class="text-end fw-semibold">127,27</td><td class="text-center"><span class="rank-badge rank-tier-1">#7</span></td></tr>
+                                    <tr data-wilayah="Cilacap" data-rank="4" data-name="Kabupaten Cilacap"><td class="text-center">7</td><td>Kabupaten Cilacap</td><td class="text-center">Jawa Tengah</td><td class="text-end">889</td><td class="text-end">134</td><td class="text-end fw-semibold">150,73</td><td class="text-center"><span class="rank-badge rank-tier-1">#4</span></td></tr>
+                                    <tr data-wilayah="Demak" data-rank="6" data-name="Kabupaten Demak"><td class="text-center">8</td><td>Kabupaten Demak</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.306</td><td class="text-end">170</td><td class="text-end fw-semibold">130,17</td><td class="text-center"><span class="rank-badge rank-tier-1">#6</span></td></tr>
+                                    <tr data-wilayah="Grobogan" data-rank="2" data-name="Kabupaten Grobogan"><td class="text-center">9</td><td>Kabupaten Grobogan</td><td class="text-center">Jawa Tengah</td><td class="text-end">757</td><td class="text-end">132</td><td class="text-end fw-semibold">174,37</td><td class="text-center"><span class="rank-badge rank-tier-1">#2</span></td></tr>
+                                    <tr data-wilayah="Jepara" data-rank="8" data-name="Kabupaten Jepara"><td class="text-center">10</td><td>Kabupaten Jepara</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.230</td><td class="text-end">137</td><td class="text-end fw-semibold">111,38</td><td class="text-center"><span class="rank-badge rank-tier-2">#8</span></td></tr>
+                                    <tr data-wilayah="Karanganyar" data-rank="27" data-name="Kabupaten Karanganyar"><td class="text-center">11</td><td>Kabupaten Karanganyar</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.214</td><td class="text-end">55</td><td class="text-end fw-semibold">45,30</td><td class="text-center"><span class="rank-badge rank-tier-4">#27</span></td></tr>
+                                    <tr data-wilayah="Kebumen" data-rank="9" data-name="Kabupaten Kebumen"><td class="text-center">12</td><td>Kabupaten Kebumen</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.086</td><td class="text-end">119</td><td class="text-end fw-semibold">109,58</td><td class="text-center"><span class="rank-badge rank-tier-2">#9</span></td></tr>
+                                    <tr data-wilayah="Kendal" data-rank="12" data-name="Kabupaten Kendal"><td class="text-center">13</td><td>Kabupaten Kendal</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.079</td><td class="text-end">99</td><td class="text-end fw-semibold">91,75</td><td class="text-center"><span class="rank-badge rank-tier-2">#12</span></td></tr>
+                                    <tr data-wilayah="Klaten" data-rank="25" data-name="Kabupaten Klaten"><td class="text-center">14</td><td>Kabupaten Klaten</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.866</td><td class="text-end">89</td><td class="text-end fw-semibold">47,70</td><td class="text-center"><span class="rank-badge rank-tier-4">#25</span></td></tr>
+                                    <tr data-wilayah="Kota Magelang" data-rank="33" data-name="Kota Magelang"><td class="text-center">15</td><td>Kota Magelang</td><td class="text-center">Jawa Tengah</td><td class="text-end">6.622</td><td class="text-end">35</td><td class="text-end fw-semibold">5,29</td><td class="text-center"><span class="rank-badge rank-tier-5">#33</span></td></tr>
+                                    <tr data-wilayah="Kota Pekalongan" data-rank="35" data-name="Kota Pekalongan"><td class="text-center">16</td><td>Kota Pekalongan</td><td class="text-center">Jawa Tengah</td><td class="text-end">7.098</td><td class="text-end">30</td><td class="text-end fw-semibold">4,23</td><td class="text-center"><span class="rank-badge rank-tier-5">#35</span></td></tr>
+                                    <tr data-wilayah="Kota Salatiga" data-rank="31" data-name="Kota Salatiga"><td class="text-center">17</td><td>Kota Salatiga</td><td class="text-center">Jawa Tengah</td><td class="text-end">3.744</td><td class="text-end">30</td><td class="text-end fw-semibold">8,01</td><td class="text-center"><span class="rank-badge rank-tier-5">#31</span></td></tr>
+                                    <tr data-wilayah="Kota Semarang" data-rank="28" data-name="Kota Semarang"><td class="text-center">18</td><td>Kota Semarang</td><td class="text-center">Jawa Tengah</td><td class="text-end">4.691</td><td class="text-end">192</td><td class="text-end fw-semibold">40,93</td><td class="text-center"><span class="rank-badge rank-tier-4">#28</span></td></tr>
+                                    <tr data-wilayah="Kota Surakarta" data-rank="32" data-name="Kota Surakarta"><td class="text-center">19</td><td>Kota Surakarta</td><td class="text-center">Jawa Tengah</td><td class="text-end">11.343</td><td class="text-end">90</td><td class="text-end fw-semibold">7,93</td><td class="text-center"><span class="rank-badge rank-tier-5">#32</span></td></tr>
+                                    <tr data-wilayah="Kota Tegal" data-rank="34" data-name="Kota Tegal"><td class="text-center">20</td><td>Kota Tegal</td><td class="text-center">Jawa Tengah</td><td class="text-end">7.464</td><td class="text-end">33</td><td class="text-end fw-semibold">4,42</td><td class="text-center"><span class="rank-badge rank-tier-5">#34</span></td></tr>
+                                    <tr data-wilayah="Kudus" data-rank="29" data-name="Kabupaten Kudus"><td class="text-center">21</td><td>Kabupaten Kudus</td><td class="text-center">Jawa Tengah</td><td class="text-end">2.011</td><td class="text-end">82</td><td class="text-end fw-semibold">40,78</td><td class="text-center"><span class="rank-badge rank-tier-5">#29</span></td></tr>
+                                    <tr data-wilayah="Magelang" data-rank="16" data-name="Kabupaten Magelang"><td class="text-center">22</td><td>Kabupaten Magelang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.205</td><td class="text-end">101</td><td class="text-end fw-semibold">83,82</td><td class="text-center"><span class="rank-badge rank-tier-3">#16</span></td></tr>
+                                    <tr data-wilayah="Pati" data-rank="3" data-name="Kabupaten Pati"><td class="text-center">23</td><td>Kabupaten Pati</td><td class="text-center">Jawa Tengah</td><td class="text-end">885</td><td class="text-end">137</td><td class="text-end fw-semibold">154,80</td><td class="text-center"><span class="rank-badge rank-tier-1">#3</span></td></tr>
+                                    <tr data-wilayah="Pekalongan" data-rank="23" data-name="Kabupaten Pekalongan"><td class="text-center">24</td><td>Kabupaten Pekalongan</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.166</td><td class="text-end">66</td><td class="text-end fw-semibold">56,60</td><td class="text-center"><span class="rank-badge rank-tier-4">#23</span></td></tr>
+                                    <tr data-wilayah="Pemalang" data-rank="18" data-name="Kabupaten Pemalang"><td class="text-center">25</td><td>Kabupaten Pemalang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.386</td><td class="text-end">93</td><td class="text-end fw-semibold">67,10</td><td class="text-center"><span class="rank-badge rank-tier-3">#18</span></td></tr>
+                                    <tr data-wilayah="Purbalingga" data-rank="26" data-name="Kabupaten Purbalingga"><td class="text-center">26</td><td>Kabupaten Purbalingga</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.313</td><td class="text-end">60</td><td class="text-end fw-semibold">45,70</td><td class="text-center"><span class="rank-badge rank-tier-4">#26</span></td></tr>
+                                    <tr data-wilayah="Purworejo" data-rank="11" data-name="Kabupaten Purworejo"><td class="text-center">27</td><td>Kabupaten Purworejo</td><td class="text-center">Jawa Tengah</td><td class="text-end">747</td><td class="text-end">74</td><td class="text-end fw-semibold">99,06</td><td class="text-center"><span class="rank-badge rank-tier-2">#11</span></td></tr>
+                                    <tr data-wilayah="Rembang" data-rank="13" data-name="Kabupaten Rembang"><td class="text-center">28</td><td>Kabupaten Rembang</td><td class="text-center">Jawa Tengah</td><td class="text-end">650</td><td class="text-end">58</td><td class="text-end fw-semibold">89,23</td><td class="text-center"><span class="rank-badge rank-tier-2">#13</span></td></tr>
+                                    <tr data-wilayah="Semarang" data-rank="17" data-name="Kabupaten Semarang"><td class="text-center">29</td><td>Kabupaten Semarang</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.086</td><td class="text-end">80</td><td class="text-end fw-semibold">73,66</td><td class="text-center"><span class="rank-badge rank-tier-3">#17</span></td></tr>
+                                    <tr data-wilayah="Sragen" data-rank="14" data-name="Kabupaten Sragen"><td class="text-center">30</td><td>Kabupaten Sragen</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.024</td><td class="text-end">90</td><td class="text-end fw-semibold">87,89</td><td class="text-center"><span class="rank-badge rank-tier-2">#14</span></td></tr>
+                                    <tr data-wilayah="Sukoharjo" data-rank="30" data-name="Kabupaten Sukoharjo"><td class="text-center">31</td><td>Kabupaten Sukoharjo</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.943</td><td class="text-end">65</td><td class="text-end fw-semibold">33,45</td><td class="text-center"><span class="rank-badge rank-tier-5">#30</span></td></tr>
+                                    <tr data-wilayah="Tegal" data-rank="20" data-name="Kabupaten Tegal"><td class="text-center">32</td><td>Kabupaten Tegal</td><td class="text-center">Jawa Tengah</td><td class="text-end">1.741</td><td class="text-end">107</td><td class="text-end fw-semibold">61,46</td><td class="text-center"><span class="rank-badge rank-tier-3">#20</span></td></tr>
+                                    <tr data-wilayah="Temanggung" data-rank="21" data-name="Kabupaten Temanggung"><td class="text-center">33</td><td>Kabupaten Temanggung</td><td class="text-center">Jawa Tengah</td><td class="text-end">956</td><td class="text-end">57</td><td class="text-end fw-semibold">59,62</td><td class="text-center"><span class="rank-badge rank-tier-3">#21</span></td></tr>
+                                    <tr data-wilayah="Wonogiri" data-rank="5" data-name="Kabupaten Wonogiri"><td class="text-center">34</td><td>Kabupaten Wonogiri</td><td class="text-center">Jawa Tengah</td><td class="text-end">556</td><td class="text-end">73</td><td class="text-end fw-semibold">131,29</td><td class="text-center"><span class="rank-badge rank-tier-1">#5</span></td></tr>
+                                    <tr data-wilayah="Wonosobo" data-rank="19" data-name="Kabupaten Wonosobo"><td class="text-center">35</td><td>Kabupaten Wonosobo</td><td class="text-center">Jawa Tengah</td><td class="text-end">931</td><td class="text-end">58</td><td class="text-end fw-semibold">62,30</td><td class="text-center"><span class="rank-badge rank-tier-3">#19</span></td></tr>
                                 </tbody>
                                 <tfoot class="fw-bold">
                                     <tr>
                                         <td colspan="3" class="text-center">Total Keseluruhan Sekolah (35 Kabupaten/Kota)</td>
                                         <td class="text-end">-</td>
                                         <td class="text-end">3.129</td>
+                                        <td class="text-end">-</td>
+                                        <td class="text-center">-</td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -283,8 +353,81 @@
     <!-- Data Wilayah End -->
 
 
+    <!-- Temuan Interaktif Start -->
+    <div id="temuan" class="container-xxl py-5">
+        <div class="container py-3">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title text-center text-primary">Temuan Penelitian</h6>
+                <h1 class="section-heading mb-3">Jumlah Sekolah Tinggi Belum Tentu Sejalan dengan Kepadatan Penduduk</h1>
+                <p class="text-muted mb-5">Ringkasan interaktif dari artikel penelitian. Klik kartu, pilih wilayah, atau klik batang pada grafik untuk melihat perbandingannya.</p>
+            </div>
+
+            <div class="row g-3 mb-4 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="col-lg-3 col-sm-6">
+                    <button type="button" class="finding-card" data-region="Kota Surakarta">
+                        <span class="finding-label"><i class="fa fa-arrow-up me-1"></i>Kepadatan tertinggi</span>
+                        <span class="finding-value">11.343</span>
+                        <span class="finding-note">jiwa/km² &middot; Kota Surakarta</span>
+                    </button>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <button type="button" class="finding-card" data-region="Blora">
+                        <span class="finding-label"><i class="fa fa-arrow-down me-1"></i>Kepadatan terendah</span>
+                        <span class="finding-value">470</span>
+                        <span class="finding-note">jiwa/km² &middot; Kabupaten Blora</span>
+                    </button>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <button type="button" class="finding-card" data-region="Kota Semarang">
+                        <span class="finding-label"><i class="fa fa-school me-1"></i>Sekolah terbanyak</span>
+                        <span class="finding-value">192</span>
+                        <span class="finding-note">sekolah &middot; Kota Semarang</span>
+                    </button>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <button type="button" class="finding-card" data-region="Kota Pekalongan">
+                        <span class="finding-label"><i class="fa fa-balance-scale me-1"></i>Rasio terendah</span>
+                        <span class="finding-value">4,23</span>
+                        <span class="finding-note">sekolah/1.000 jiwa/km² &middot; Kota Pekalongan</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="col-lg-5">
+                    <div class="insight-card h-100">
+                        <h5 class="insight-title"><i class="fa fa-search-location me-2 text-primary"></i>Cek Wilayah</h5>
+                        <select id="explorer-select" class="form-select mb-3" aria-label="Pilih kabupaten/kota"></select>
+                        <div id="explorer-result" aria-live="polite"></div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="insight-card h-100">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h5 class="insight-title mb-0"><i class="fa fa-chart-bar me-2 text-primary"></i>10 Wilayah dengan Sekolah Terbanyak</h5>
+                        </div>
+                        <div class="metric-toggle mb-3" role="tablist" aria-label="Pilih ukuran perbandingan">
+                            <button type="button" class="metric-btn active" data-metric="schools" role="tab" aria-selected="true">Jumlah Sekolah</button>
+                            <button type="button" class="metric-btn" data-metric="density" role="tab" aria-selected="false">Kepadatan</button>
+                            <button type="button" class="metric-btn" data-metric="ratio" role="tab" aria-selected="false">Rasio</button>
+                        </div>
+                        <div id="metric-chart" class="metric-chart"></div>
+                        <p id="metric-caption" class="metric-caption mb-0"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="takeaway wow fadeInUp" data-wow-delay="0.3s">
+                <i class="fa fa-lightbulb"></i>
+                <p class="mb-0"><strong>Kesimpulan artikel:</strong> wilayah perkotaan cenderung memiliki rasio lebih rendah daripada sebagian besar kabupaten. Kota Semarang punya sekolah terbanyak (192), tetapi rasionya hanya 40,93. Namun, data tingkat kabupaten/kota ini belum menggambarkan akses sekolah yang sebenarnya (jarak, kapasitas, jumlah usia sekolah).</p>
+            </div>
+        </div>
+    </div>
+    <!-- Temuan Interaktif End -->
+
+
     <!-- Footer Start -->
-    <div id="kontak" class="container-fluid bg-dark text-light footer pt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div id="kontak" class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
         <div class="container py-5">
             <div class="row g-5 justify-content-center text-center">
                 <div class="col-lg-5 col-md-6">
@@ -339,7 +482,14 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
     <!-- Template Javascript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var sp = document.getElementById('spinner');
+            if (sp) { sp.classList.remove('show'); }
+        });
+    </script>
     <script src="js/main.js"></script>
+    <script src="js/temuan.js"></script>
 </body>
 
 </html>
